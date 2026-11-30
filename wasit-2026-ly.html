@@ -1,18 +1,64 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بوابة الوسيط</title>
-<style>body{font-family:Arial;background:#0A1628;margin:0;padding:16px;color:#fff} .card{background:#fff;color:#111;padding:16px;border-radius:12px;margin-bottom:12px} input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px} .btn{padding:12px;border:none;border-radius:8px;width:100%;margin-top:6px;font-weight:bold;cursor:pointer;background:#C9A227} table{width:100%;border-collapse:collapse;font-size:13px} td,th{border:1px solid #ddd;padding:8px;text-align:center} th{background:#0A1628;color:#C9A227}</style></head>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#0A1628;margin:0;color:#fff;min-height:100vh}
+.topbar{background:#07101f;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #C9A227}
+.topbar b{color:#C9A227;font-size:19px}
+.topbar span{font-size:12px;color:#aaa}
+.wrap{max-width:1100px;margin:0 auto;padding:16px;width:100%}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin:10px 0}
+.tabs button{white-space:nowrap;padding:11px 16px;border:none;border-radius:20px;background:#16263f;color:#fff;cursor:pointer;font-weight:bold}
+.tabs button.active{background:#C9A227;color:#111}
+.card{background:#fff;color:#111;padding:16px;border-radius:14px;margin-bottom:14px}
+.card h3{margin:0 0 12px}
+input{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.btn{padding:13px;border:none;border-radius:10px;width:100%;margin-top:6px;font-weight:bold;cursor:pointer;background:#C9A227;font-size:15px}
+.btn-red{background:#A52A2A;color:#fff}
+.btn-green{background:#1a7a3a;color:#fff}
+.btn-gray{background:#eee;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.userBox{border:1px solid #eee;border-radius:12px;padding:14px;background:#f9f9f9}
+.userBox b{font-size:16px}
+.userBox small{color:#555;display:block;margin:6px 0;line-height:1.8;font-size:14px}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1}
+.offerBox{border:1px solid #eee;border-radius:12px;padding:14px;background:#f9f9f9;line-height:1.8}
+.section{display:none}
+.section.active{display:block}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat div{background:#fff;color:#111;border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:22px;color:#C9A227;display:block}
+.loginWrap{max-width:450px;margin:60px auto}
+</style></head>
 <body>
-<h2 style="text-align:center;color:#C9A227">👑 بوابة مخصصة بالوسيط</h2>
-<div id="loginBox" class="card"><h3>دخول الوسيط</h3><input id="email" type="email" placeholder="ايميل الوسيط"><input id="pass" type="password" placeholder="كلمة مرور الوسيط"><button class="btn" onclick="doLogin()">دخول</button><p id="err" style="color:red"></p></div>
+
+<div class="topbar"><div><b>👑 بوابة مخصصة بالوسيط</b><br><span>لوحة تحكم كاملة - خاص بالوسيط فقط</span></div><button onclick="doLogout()" style="background:#A52A2A;color:#fff;border:none;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:bold;display:none" id="logoutBtn">خروج</button></div>
+
+<div class="wrap">
+<div id="loginBox" class="loginWrap"><div class="card"><h3 style="text-align:center">دخول الوسيط</h3><input id="email" type="email" placeholder="ايميل الوسيط"><input id="pass" type="password" placeholder="كلمة مرور الوسيط"><button class="btn" onclick="doLogin()">دخول</button><p id="err" style="color:red;text-align:center"></p></div></div>
+
 <div id="panel" style="display:none">
-<div class="card"><h3>🪪 بطاقتك</h3><input id="medName" placeholder="اسمك الثلاثي كوسيط"><input id="medCity" placeholder="مدينتك"><input id="medPhone" placeholder="رقمك كوسيط"><input id="medPhoto" type="file" accept="image/*"><button class="btn" onclick="saveMed()">💾 حفظ بطاقتي</button></div>
-<div class="card"><h3>👥 المسجلين - فعلهم من هنا</h3><div id="users"></div></div>
-<div class="card"><h3>📋 العروض</h3><div id="offers"></div></div>
-<div class="card"><h3>📩 الشكاوي</h3><div id="complaints"></div></div>
-<div class="card"><h3>⭐ التقييمات</h3><div id="ratings"></div></div>
-<div class="card"><h3>🔑 طلبات نسيت كلمة المرور</h3><div id="forgot"></div></div>
-<button class="btn" style="background:#A52A2A;color:#fff" onclick="doLogout()">خروج</button>
+<div class="stat"><div><b id="cUsers">0</b><span>مسجل</span></div><div><b id="cOffers">0</b><span>عرض</span></div><div><b id="cComp">0</b><span>شكوى</span></div></div>
+
+<div class="tabs">
+<button class="active" onclick="showTab('t1',this)">🪪 بطاقتي</button>
+<button onclick="showTab('t2',this)">👥 المسجلين</button>
+<button onclick="showTab('t3',this)">📋 العروض</button>
+<button onclick="showTab('t4',this)">📩 الشكاوي</button>
+<button onclick="showTab('t5',this)">⭐ التقييمات</button>
+<button onclick="showTab('t6',this)">🔑 نسيت كلمة المرور</button>
 </div>
+
+<div id="t1" class="section active"><div class="card"><h3>🪪 بطاقتك</h3><input id="medName" placeholder="اسمك الثلاثي كوسيط"><input id="medCity" placeholder="مدينتك"><input id="medPhone" placeholder="رقمك كوسيط"><input id="medPhoto" type="file" accept="image/*"><button class="btn" onclick="saveMed()">💾 حفظ بطاقتي</button></div></div>
+<div id="t2" class="section"><div class="card"><h3>👥 المسجلين - فعلهم من هنا</h3><div id="users" class="grid"></div></div></div>
+<div id="t3" class="section"><div class="card"><h3>📋 العروض</h3><div id="offers" class="grid"></div></div></div>
+<div id="t4" class="section"><div class="card"><h3>📩 الشكاوي</h3><div id="complaints" class="grid"></div></div></div>
+<div id="t5" class="section"><div class="card"><h3>⭐ التقييمات</h3><div id="ratings" class="grid"></div></div></div>
+<div id="t6" class="section"><div class="card"><h3>🔑 طلبات نسيت كلمة المرور</h3><div id="forgot" class="grid"></div></div></div>
+</div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -21,6 +67,7 @@ const _d = h => { let s=''; for(let i=0;i<h.length;i+=2) s+=String.fromCharCode(
 const firebaseConfig = { apiKey: _d("41497a615379416f39674a6e7876332d33674d507a667a79705670304c7a63506e6477494b4149"), authDomain: _d("757364746c79642e66697265626173656170702e636f6d"), projectId: _d("757364746c7964"), storageBucket: _d("757364746c79642e666972656261736573746f726167652e617070"), messagingSenderId: _d("313336303736343034313439"), appId: _d("313a3133363037363430343134393a7765623a62386139353062613037633033633031666636356663") };
 const app = initializeApp(firebaseConfig); const db = getFirestore(app); const auth = getAuth(app);
 let users={}, offers=[], complaints=[], ratings=[], forgot=[], mediator={}, tempPhoto='';
+window.showTab=(id,btn)=>{ document.querySelectorAll('.section').forEach(e=>e.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); };
 function timeAgo(o){
   let t = o.createdAt?.seconds ? o.createdAt.seconds*1000 : (o.date ? new Date(o.date).getTime() : Date.now());
   let diff = Date.now() - t;
@@ -35,7 +82,7 @@ function timeAgo(o){
   if(days < 30) return 'نُشر قبل '+days+' أيام';
   return 'نُشر يوم '+(o.date || new Date(t).toLocaleDateString('ar-LY'));
 }
-onAuthStateChanged(auth, u=>{ if(u){ document.getElementById('loginBox').style.display='none'; document.getElementById('panel').style.display='block'; } });
+onAuthStateChanged(auth, u=>{ if(u){ document.getElementById('loginBox').style.display='none'; document.getElementById('panel').style.display='block'; document.getElementById('logoutBtn').style.display='block'; } });
 window.doLogin=async()=>{ try{ await signInWithEmailAndPassword(auth, document.getElementById('email').value.trim(), document.getElementById('pass').value); }catch(e){ document.getElementById('err').innerText='الايميل او الباسورد غلط'; } };
 window.doLogout=async()=>{ await signOut(auth); location.reload(); };
 onSnapshot(collection(db,"users"), s=>{ users={}; s.docs.forEach(d=>users[d.id]=d.data()); render(); });
@@ -53,10 +100,13 @@ window.delComp=async(id)=>{ await deleteDoc(doc(db,"complaints",id)); };
 window.delRate=async(id)=>{ await deleteDoc(doc(db,"ratings",id)); };
 window.doneForgot=async(id)=>{ await updateDoc(doc(db,"forgot",id),{done:true}); };
 function render(){
-  document.getElementById('users').innerHTML='<table><tr><th>الاسم</th><th>واتساب</th><th>الباسورد</th><th>كود</th><th>فعل</th><th>مسح</th></tr>'+Object.keys(users).map(ph=>{ let u=users[ph]; return '<tr><td>'+u.name+'</td><td>'+ph+'</td><td>'+(u.pass||'-')+'</td><td>'+u.code+'</td><td><button onclick="toggleV(\''+ph+'\')">'+(u.verified?'الغي':'✅ فعل')+'</button></td><td><button onclick="delUser(\''+ph+'\')">مسح</button></td></tr>'; }).join('')+'</table>';
-  document.getElementById('offers').innerHTML=offers.map(o=>'<div class="card">'+o.name+' - '+o.type+' '+o.amount+' USDT - '+o.rate+'<br>🕒 '+timeAgo(o)+'<br><small>'+(o.date||'')+'</small><br><button class="btn" onclick="delOffer(\''+o.id+'\')">مسح العرض</button></div>').join('');
-  document.getElementById('complaints').innerHTML=complaints.map(c=>'<div class="card">'+c.name+' - '+c.phone+'<br>'+c.text+'<br><button class="btn" onclick="delComp(\''+c.id+'\')">مسح</button></div>').join('');
-  document.getElementById('ratings').innerHTML=ratings.map(r=>'<div class="card">'+r.name+' - '+r.phone+' - '+r.stars+' نجوم<br>'+(r.comment||'')+'<br>'+r.date+'<br><button class="btn" onclick="delRate(\''+r.id+'\')">مسح</button></div>').join('');
-  document.getElementById('forgot').innerHTML=forgot.map(f=>'<div class="card">'+f.name+' - '+f.phone+' - '+(f.done?'تم':'جديد')+' <button class="btn" onclick="doneForgot(\''+f.id+'\')">تم</button></div>').join('');
+  document.getElementById('cUsers').innerText=Object.keys(users).length;
+  document.getElementById('cOffers').innerText=offers.length;
+  document.getElementById('cComp').innerText=complaints.length;
+  document.getElementById('users').innerHTML = Object.keys(users).length ? Object.keys(users).map(ph=>{ let u=users[ph]; return '<div class="userBox"><b>'+(u.name||'بدون اسم')+'</b><small>📱 '+ph+'<br>🔑 باسورد: '+(u.pass||'-')+'<br>🔢 كود: '+(u.code||'-')+'<br>الحالة: '+(u.verified?'✅ مفعل':'⏳ غير مفعل')+'</small><div class="row"><button class="btn '+(u.verified?'btn-gray':'btn-green')+'" onclick="toggleV(\''+ph+'\')">'+(u.verified?'الغي التفعيل':'✅ فعل')+'</button><button class="btn btn-red" onclick="delUser(\''+ph+'\')">مسح</button></div></div>'; }).join('') : 'لا يوجد مسجلين';
+  document.getElementById('offers').innerHTML=offers.length?offers.map(o=>'<div class="offerBox"><b>'+(o.name||'')+'</b> - '+(o.type||'')+' '+(o.amount||'')+' USDT - '+(o.rate||'')+'<br>🕒 '+timeAgo(o)+'<br><button class="btn btn-red" onclick="delOffer(\''+o.id+'\')">مسح العرض</button></div>').join(''):'لا توجد عروض';
+  document.getElementById('complaints').innerHTML=complaints.length?complaints.map(c=>'<div class="offerBox">'+(c.name||'')+' - '+(c.phone||'')+'<br>'+(c.text||'')+'<br><button class="btn btn-red" onclick="delComp(\''+c.id+'\')">مسح</button></div>').join(''):'لا توجد شكاوي';
+  document.getElementById('ratings').innerHTML=ratings.length?ratings.map(r=>'<div class="offerBox">'+(r.name||'')+' - '+(r.phone||'')+' - '+(r.stars||'')+' نجوم<br>'+(r.comment||'')+'<br>'+(r.date||'')+'<br><button class="btn btn-red" onclick="delRate(\''+r.id+'\')">مسح</button></div>').join(''):'لا توجد تقييمات';
+  document.getElementById('forgot').innerHTML=forgot.length?forgot.map(f=>'<div class="offerBox">'+(f.name||'')+' - '+(f.phone||'')+' - '+(f.done?'تم':'جديد')+'<br><button class="btn" onclick="doneForgot(\''+f.id+'\')">تم</button></div>').join(''):'لا توجد طلبات';
 }
 </script></body></html>
