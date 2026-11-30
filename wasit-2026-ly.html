@@ -62,10 +62,12 @@ input{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:1
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const _d = h => { let s=''; for(let i=0;i<h.length;i+=2) s+=String.fromCharCode(parseInt(h.substr(i,2),16)); return s; };
 const firebaseConfig = { apiKey: _d("41497a615379416f39674a6e7876332d33674d507a667a79705670304c7a63506e6477494b4149"), authDomain: _d("757364746c79642e66697265626173656170702e636f6d"), projectId: _d("757364746c7964"), storageBucket: _d("757364746c79642e666972656261736573746f726167652e617070"), messagingSenderId: _d("313336303736343034313439"), appId: _d("313a3133363037363430343134393a7765623a62386139353062613037633033633031666636356663") };
 const app = initializeApp(firebaseConfig); const db = getFirestore(app); const auth = getAuth(app);
+// هذا السطر هو الحل: يخلي الدخول LOCAL وما يتنحاش مع التحديث
+setPersistence(auth, browserLocalPersistence).catch(()=>{});
 let users={}, offers=[], complaints=[], ratings=[], forgot=[], mediator={}, tempPhoto='';
 window.showTab=(id,btn)=>{ document.querySelectorAll('.section').forEach(e=>e.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); };
 function timeAgo(o){
@@ -82,8 +84,23 @@ function timeAgo(o){
   if(days < 30) return 'نُشر قبل '+days+' أيام';
   return 'نُشر يوم '+(o.date || new Date(t).toLocaleDateString('ar-LY'));
 }
-onAuthStateChanged(auth, u=>{ if(u){ document.getElementById('loginBox').style.display='none'; document.getElementById('panel').style.display='block'; document.getElementById('logoutBtn').style.display='block'; } });
-window.doLogin=async()=>{ try{ await signInWithEmailAndPassword(auth, document.getElementById('email').value.trim(), document.getElementById('pass').value); }catch(e){ document.getElementById('err').innerText='الايميل او الباسورد غلط'; } };
+onAuthStateChanged(auth, u=>{ 
+  if(u){ 
+    document.getElementById('loginBox').style.display='none'; 
+    document.getElementById('panel').style.display='block'; 
+    document.getElementById('logoutBtn').style.display='block'; 
+  } else {
+    document.getElementById('loginBox').style.display='block';
+    document.getElementById('panel').style.display='none';
+    document.getElementById('logoutBtn').style.display='none';
+  }
+});
+window.doLogin=async()=>{ 
+  try{ 
+    await setPersistence(auth, browserLocalPersistence);
+    await signInWithEmailAndPassword(auth, document.getElementById('email').value.trim(), document.getElementById('pass').value); 
+  }catch(e){ document.getElementById('err').innerText='الايميل او الباسورد غلط'; } 
+};
 window.doLogout=async()=>{ await signOut(auth); location.reload(); };
 onSnapshot(collection(db,"users"), s=>{ users={}; s.docs.forEach(d=>users[d.id]=d.data()); render(); });
 onSnapshot(collection(db,"offers"), s=>{ offers=s.docs.map(d=>({id:d.id,...d.data()})); render(); });
