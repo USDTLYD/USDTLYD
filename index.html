@@ -2,270 +2,136 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وساطة USDTLYD</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وسيط حوالة USDT / LYD</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:15px}
-.card{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}
-input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+*{box-sizing:border-box}
+body{font-family:'Cairo',Arial;background:#0A1628;margin:0;padding:0;color:#0A1628;padding-bottom:90px}
+.phone{width:100%;background:#F7F3EB;min-height:100vh}
+.header{background:#0A1628;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;position:sticky;top:0;z-index:10;border-bottom:3px solid #C9A227;max-width:1200px;margin:0 auto;width:100%}
+.header h1{font-family:'Amiri',serif;font-size:26px;margin:0;color:#F7F3EB}
+.header h1 span{color:#C9A227}
+.header .icons{font-size:24px;cursor:pointer;background:#C9A227;color:#0A1628;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.section{padding:16px;max-width:1200px;margin:0 auto;width:100%}
+.card{background:#fff;padding:18px;border-radius:14px;margin-bottom:14px;border:1px solid #E8DDC3}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #D9CFAE;border-radius:10px;background:#FFFEFA;font-family:'Cairo'}
 label{font-weight:bold;font-size:14px;display:block;margin-top:8px}
-.note{font-size:12px;color:#666;margin:0 0 5px 0}
-.btn{padding:12px;border:none;border-radius:8px;width:100%;margin-top:6px;font-weight:bold;cursor:pointer}
-.btn-mediator{background:#25D366;color:#fff}
-.btn-add{background:#111;color:#fff}
-.btn-auth{background:#0a7cff;color:#fff}
-.btn-del{background:#ff3b30;color:#fff}
-.btn-admin{background:#ff9800;color:#fff}
-.btn-filter{background:#ddd}
-.btn-filter.active{background:#111;color:#fff}
-.rate{color:green;font-weight:bold}
-.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.tab{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;background:#ddd;min-width:100px}
-.tab.active{background:#111;color:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{border:1px solid #ddd;padding:8px;text-align:center}
-th{background:#111;color:#fff}
-.badge{background:#ff3b30;color:#fff;padding:2px 8px;border-radius:20px;font-size:12px}
-.notif{background:#fff7e6;border:1px solid #ff9800;padding:10px;border-radius:10px;margin-bottom:8px}
-.notif.new{border:2px solid #ff3b30}
-.codeBox{background:#111;color:#fff;font-size:28px;letter-spacing:8px;text-align:center;padding:15px;border-radius:12px;margin:10px 0}
-.pending{background:#fff3cd;border:1px solid #ffc107;padding:12px;border-radius:10px;text-align:center}
-.verified{background:#d4edda;border:1px solid #28a745;padding:12px;border-radius:10px;text-align:center}
-.mediatorCard{display:flex;gap:10px;align-items:center;background:#111;color:#fff;border-radius:12px;padding:12px;margin-bottom:12px}
-.mediatorCard img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #25D366;flex-shrink:0}
-.mediatorName{font-weight:bold;font-size:17px}
-.mediatorMeta{font-size:13px;color:#ddd}
-.mediatorMain{display:flex;gap:10px;align-items:center;flex-shrink:0}
-.mediatorNotes{flex:1;border-right:1px solid #444;padding-right:10px;font-size:11px;line-height:1.6;color:#eee;text-align:right}
-.terms{background:#fff;border:1px solid #ddd;border-radius:12px;padding:14px;margin-bottom:12px;font-size:13px;line-height:1.7}
-.topBar{display:flex;justify-content:center;margin-bottom:12px}
-.customerService{background:#25D366;color:#fff;border-radius:50px;padding:8px 18px 8px 14px;font-weight:bold;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px}
+.note{font-size:12px;color:#888}
+.btn{padding:13px;border:none;border-radius:10px;width:100%;margin-top:8px;font-weight:bold;cursor:pointer;font-family:'Cairo';font-size:15px}
+.btn-gold{background:#C9A227;color:#0A1628}
+.btn-dark{background:#0A1628;color:#F7F3EB}
+.btn-filter{background:#fff;border:1px solid #C9A227;color:#0A1628}
+.btn-filter.active{background:#0A1628;color:#C9A227}
+.rate{color:#0A7A3A;font-weight:bold}
+.codeBox{background:#0A1628;color:#C9A227;font-size:30px;letter-spacing:10px;text-align:center;padding:16px;border-radius:12px;margin:10px 0;font-family:'Amiri'}
+.mediatorCard{background:linear-gradient(135deg,#0A1628 0%,#1A2F4A 100%);color:#F7F3EB;border-radius:16px;padding:18px;margin-bottom:16px;border:2px solid #C9A227;display:flex;gap:14px;align-items:center}
+.mediatorCard img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #C9A227;flex-shrink:0}
+.mediatorName{font-family:'Amiri';font-size:20px;color:#C9A227}
+.mediatorMeta{font-size:13px;color:#E8DDC3;line-height:1.8}
+.mediatorMain{display:flex;gap:12px;align-items:center;flex-shrink:0}
+.mediatorNotes{flex:1;border-right:1px solid #C9A227;padding-right:14px;font-size:12px;line-height:2;color:#F7F3EB;text-align:right}
+.terms{background:#FFFEFA;border:1px solid #C9A227;border-radius:14px;padding:18px;margin-bottom:16px;font-size:14px;line-height:2.2;position:relative}
+.terms:before{content:'✦';position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#C9A227;color:#0A1628;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.terms div{border-bottom:1px dashed #E8DDC3;padding:6px 0}
+.topBar{display:flex;justify-content:center;margin-bottom:14px}
+.customerService{background:#0A1628;color:#F7F3EB;border:1px solid #C9A227;border-radius:50px;padding:9px 20px;font-weight:bold;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px}
 .customerService img{width:26px;height:26px;background:#fff;border-radius:50%;padding:2px}
-.offerName{font-weight:bold;font-size:16px}
-.offerLine{font-size:14px;margin:2px 0}
-.ratingBox{background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;margin-bottom:12px;text-align:center}
-.stars{font-size:30px;cursor:pointer;letter-spacing:4px}
-.stars span{color:#ddd}
-.stars span.on{color:#ffc107}
-.ratingItem{background:#f9f9f9;border:1px solid #eee;border-radius:10px;padding:8px;margin-top:8px;text-align:right;font-size:13px}
+.ratingBox{background:#fff;border:1px solid #C9A227;border-radius:14px;padding:16px;margin-bottom:14px;text-align:center}
+.stars{font-size:32px;cursor:pointer;letter-spacing:4px}
+.stars span{color:#ddd}.stars span.on{color:#C9A227}
+.ratingItem{background:#F7F3EB;border:1px solid #E8DDC3;border-radius:10px;padding:10px;margin-top:8px;text-align:right;font-size:13px}
+.offerDate{font-size:12px;color:#888;margin-top:4px}
+.bottomNav{position:fixed;bottom:0;left:0;width:100%;background:#0A1628;display:flex;padding:10px 0 12px;z-index:20;border-top:2px solid #C9A227}
+.bottomNav button{flex:1;background:none;border:none;font-size:12px;color:#F7F3EB;cursor:pointer;opacity:.6}
+.bottomNav button.active{opacity:1;color:#C9A227;font-weight:bold}
+.bottomNav .icon{font-size:20px;display:block}
+@media(min-width:900px){ #list{display:grid;grid-template-columns:1fr 1fr;gap:12px} }
+@media(max-width:600px){ .mediatorCard{flex-direction:column;text-align:center} .mediatorNotes{border-right:none;border-top:1px solid #C9A227;padding-right:0;padding-top:10px;text-align:center} }
 </style>
 </head>
 <body>
-<h1 style="text-align:center">وساطة USDTLYD</h1>
-<div class="topBar"><a class="customerService" href="https://wa.me/218946825811?text=السلام%20عليكم%20نبي%20خدمة%20عملاء" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">خدمة العملاء</a></div>
-<div class="terms">
-<div><b>1. إخلاء المسؤولية خارج الوساطة:</b> لا يتحمل الموقع أي مسؤولية عن أي تعاملات تتم خارج المنصة أو دون وساطة رسمية.</div>
-<div><b>2. نهائية المعاملة بعد الإتمام:</b> المعاملة نهائية وغير قابلة للإلغاء بمجرد تسليم العملة أو المقابل.</div>
-<div><b>3. الالتزام والامتثال:</b> يلتزم المستخدم بمشروعية أمواله ويحق للموقع إيقاف أي حساب مشبوه فوراً.</div>
-<div><b>4. عمولة الوسيط:</b> 2$ وتخصم من ضمن القيمة وتقسم على الطرفين</div>
-</div>
-<div id="mediatorTop" class="mediatorCard" style="display:none">
-<div class="mediatorMain"><img id="medPhotoTop" src="https://via.placeholder.com/70?text=👤"><div><div class="mediatorName" id="medNameTop">الوسيط المعتمد</div><div class="mediatorMeta" id="medCityTop">📍 -<br>📞 -<br>✅ وسيط موثق</div></div></div>
-<div class="mediatorNotes"><div>• هذه بمثابة بطاقة التعريف الشخصي</div><div>• انا لست صاحب مكتب صرافة ابدا</div><div>• اعيش في مدينة طبرق وسط المدينة</div><div>• انا مدير هذا الموقع في حال تريد اي مساعدة</div><div>• ستلاحظ ان حسابي المصرفي مطابق لهذا الاسم</div><div>• وضعت صورتي الشخصيه هنا لكي لا تسرق</div></div>
-</div>
-<div id="ratingBox" class="ratingBox" style="display:none">
-<div style="font-weight:bold;font-size:16px">⭐ تقييم الوسيط</div>
-<div id="ratingAvg" style="font-weight:bold;margin:4px 0">مافيش تقييمات توا</div>
-<div id="ratingStars" class="stars"><span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span><span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span><span onclick="setRating(5)">★</span></div>
-<p style="font-size:12px;color:#666">اضغط على النجوم - كل رقم واتساب يقيم مرة وحدة بس</p>
-<textarea id="ratingComment" placeholder="اكتب رايك في الوسيط (اختياري)..."></textarea>
-<button class="btn btn-mediator" onclick="submitRating()">ابعت التقييم</button>
-<div id="ratingList"></div>
-</div>
+<div class="phone">
+<div class="header"><div id="profileIcon" class="icons" onclick="showProfile()" style="display:none">👤</div><h1>وسيط <span>حوالة</span> USDT / LYD</h1></div>
+<div class="section">
 <div id="gate">
-<div class="card"><h2 style="text-align:center">بوابة التسجيل</h2><p style="text-align:center">سجل برقم الواتساب الموجود على هاتفك</p>
-<label>الاسم الثلاثي:</label><input id="fullName" placeholder="">
-<label>رقم الواتساب:</label><input id="whatsapp" placeholder="" inputmode="numeric">
-<p class="note">يجب ان يكون متوفر اتصال ايضا</p>
-<label>كلمة المرور:</label><input id="pass" type="password" placeholder="">
-<p id="authErr" style="color:red;text-align:center;font-weight:bold"></p>
-<button class="btn btn-auth" onclick="register()">انشاء حساب جديد</button>
-<button class="btn btn-add" onclick="login()">دخول</button>
-<button class="btn" style="background:#fff;border:1px solid #ddd" onclick="forgotPass()">نسيت كلمة المرور ؟</button></div>
-<div id="verifyBox" class="card" style="display:none"><h3 style="text-align:center">📲 تفعيل رقم الواتساب</h3><p style="text-align:center">ابعت الكود هذا من واتسابك للأدمن</p><div class="codeBox" id="myCode">------</div><button class="btn btn-mediator" onclick="sendCodeToAdmin()">📲 ابعت الكود من واتسابي للأدمن</button><button class="btn btn-add" onclick="checkMyStatus()">🔄 تحقق هل فعلني الأدمن؟</button><p id="verifyMsg" style="text-align:center;font-weight:bold"></p></div>
+<div class="card"><h2 style="text-align:center;font-family:'Amiri';font-size:24px">بوابة التسجيل</h2><p style="text-align:center">سجل برقم الواتساب الموجود على هاتفك</p><label>الاسم الثلاثي:</label><input id="fullName"><label>رقم الواتساب:</label><input id="whatsapp" inputmode="numeric"><p class="note">يجب ان يكون متوفر اتصال ايضا</p><label>كلمة المرور:</label><input id="pass" type="password"><p id="authErr" style="color:red;text-align:center;font-weight:bold"></p><button class="btn btn-gold" onclick="register()">انشاء حساب جديد</button><button class="btn btn-dark" onclick="login()">دخول</button><button class="btn" style="background:#fff;border:1px solid #ddd" onclick="forgotPass()">نسيت كلمة المرور ؟</button></div>
+<div id="verifyBox" class="card" style="display:none"><h3 style="text-align:center">📲 تفعيل رقم الواتساب</h3><p style="text-align:center">ابعت الكود هذا من واتسابك للوسيط</p><div class="codeBox" id="myCode">------</div><button class="btn btn-dark" onclick="sendCodeToAdmin()">📲 ابعت الكود من واتسابي للوسيط</button><button class="btn btn-gold" onclick="checkMyStatus()">🔄 تحقق هل فعلني الوسيط؟</button><p id="verifyMsg" style="text-align:center;font-weight:bold"></p></div>
 </div>
 <div id="main" style="display:none">
-<p id="welcome" style="text-align:center;font-weight:bold"></p><div id="statusBar"></div>
-<button class="btn btn-del" style="width:auto;padding:8px 15px;float:left" onclick="logout()">خروج</button><div style="clear:both"></div><br>
-<div class="tabs"><button id="tab1" class="tab active" onclick="showPage(1)">➕ انشر عرض</button><button id="tab2" class="tab" onclick="showPage(2)">📋 العروض</button><button id="tab3" class="tab" onclick="showPage(3)">📩 شكوى</button><button id="tabAdmin" class="tab" style="display:none !important;background:#ff9800;color:#fff" onclick="showPage(4)">👑 لوحة الأدمن <span id="adminBadge"></span></button></div>
-<div id="page1"><div class="card"><h3>➕ انشر عرضك</h3><select id="type"><option value="بيع">انا نبيع USDT</option><option value="شراء">انا نشري USDT</option></select><input id="amount" type="number" placeholder="القيمة USDT مثلا 100"><input id="rateInput" type="number" step="0.01" placeholder="سعر الصرف مثلا 7.90"><select id="payMethod"><option value="كاش">كاش</option><option value="نقدا">نقدا</option><option value="خدمات مصرفية">خدمات مصرفية</option></select><p id="calc" style="text-align:center;color:green;font-weight:bold"></p><button class="btn btn-add" onclick="addOffer()">انشر العرض</button></div></div>
-<div id="page2" style="display:none"><div class="card"><h3>📋 العروض</h3><p id="count" style="text-align:center;font-weight:bold"></p><div style="display:flex;gap:6px"><button id="btnAll" class="btn btn-filter active" onclick="setFilter('')">الكل</button><button id="btnSell" class="btn btn-filter" onclick="setFilter('بيع')">اللي يبيعوا</button><button id="btnBuy" class="btn btn-filter" onclick="setFilter('شراء')">اللي يشروا</button></div></div><div id="list"></div></div>
-<div id="page3" style="display:none"><div class="card"><h3>📩 ابعت شكوى</h3><textarea id="complaintText" placeholder="اكتب شكوتك هنا..."></textarea><button class="btn btn-add" onclick="sendComplaint()">ابعت الشكوى</button></div></div>
-<div id="page4" style="display:none"><div class="card"><h3>👑 لوحة الأدمن</h3><p id="adminStats" style="font-weight:bold"></p><button class="btn btn-admin" onclick="markAllRead()">✅ علم الكل كمقروء</button>
-<h4>🪪 بطاقتك كوسيط</h4><label>اسمك الثلاثي كوسيط:</label><input id="medNameInput" placeholder="مثلا محمد علي أحمد"><label>مدينتك:</label><input id="medCityInput" placeholder="مثلا طبرق"><label>رقم هاتفك كوسيط:</label><input id="medPhoneInput" placeholder="09xxxxxxxx" inputmode="numeric"><label>صورتك الشخصية:</label><input id="medPhotoInput" type="file" accept="image/*"><img id="medPhotoPreview" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin:8px auto"><button class="btn btn-admin" onclick="saveMediator()">💾 حفظ بطاقة الوسيط</button>
-<h4>⭐ تقييمات الوسيط</h4><div id="adminRatings"></div><h4>🔔 الاشعارات</h4><div id="notifList"></div><h4>➕ اضافة أدمن ثاني</h4><input id="newAdminPhone" placeholder="رقم الأدمن الجديد"><button class="btn btn-admin" onclick="addAdmin()">اضافة أدمن</button><p id="adminList"></p><h4>🔑 طلبات نسيت كلمة المرور</h4><div id="forgotList"></div><h4>📩 الشكاوي</h4><div id="complaintList"></div><h4>👥 كل المسجلين</h4><div id="usersTable"></div><h4>📋 كل العروض</h4><div id="adminOffers"></div></div></div>
+<div class="topBar" id="customerBar"><a class="customerService" href="https://wa.me/218946825811?text=السلام%20عليكم%20أريد%20خدمة%20عملاء" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">خدمة العملاء</a></div>
+<div id="pageHome">
+<div id="mediatorTop" class="mediatorCard"><div class="mediatorMain"><img id="medPhotoTop" src="https://via.placeholder.com/78?text=👤"><div><div class="mediatorName" id="medNameTop">الوسيط المعتمد</div><div class="mediatorMeta" id="medCityTop">📍 -<br>📞 -<br>✦ وسيط موثق</div></div></div><div class="mediatorNotes"><div>• هذه بمثابة بطاقة التعريف الشخصي</div><div>• انا لست صاحب مكتب صرافة ابدا</div><div>• اعيش في مدينة طبرق وسط المدينة</div><div>• انا مدير هذا الموقع في حال تريد اي مساعدة</div><div>• ستلاحظ ان حسابي المصرفي مطابق لهذا الاسم</div><div>• وضعت صورتي الشخصيه هنا لكي لا تسرق</div></div></div>
+<div class="terms"><div><b>1. إخلاء المسؤولية خارج الوساطة:</b> لا يتحمل الموقع أي مسؤولية عن أي تعاملات تتم خارج المنصة أو دون وساطة رسمية.</div><div><b>2. نهائية المعاملة بعد الإتمام:</b> المعاملة نهائية وغير قابلة للإلغاء بمجرد تسليم العملة أو المقابل.</div><div><b>3. الالتزام والامتثال:</b> يلتزم المستخدم بمشروعية أمواله ويحق للموقع إيقاف أي حساب مشبوه فوراً.</div><div><b>4. عمولة الوسيط:</b> 2$ وتخصم من ضمن القيمة وتقسم على الطرفين</div></div>
+<div id="ratingBox" class="ratingBox"><div style="font-weight:bold;font-size:17px;font-family:'Amiri'">✦ تقييم الوسيط ✦</div><div id="ratingAvg" style="font-weight:bold;margin:6px 0"></div><div id="ratingStars" class="stars"><span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span><span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span><span onclick="setRating(5)">★</span></div><textarea id="ratingComment" placeholder="اكتب رايك في الوسيط (اختياري)..."></textarea><button class="btn btn-gold" onclick="submitRating()">ابعت التقييم</button><div id="ratingList"></div></div>
 </div>
-
+<div id="pageOffers" style="display:none">
+<div class="card"><h3 style="font-family:'Amiri'">📋 العروض</h3><p id="count" style="text-align:center;font-weight:bold"></p><div style="display:flex;gap:6px"><button class="btn btn-filter" onclick="document.getElementById('publishBox').scrollIntoView({behavior:'smooth'})">+ نشر عرض جديد</button><button id="btnSell" class="btn btn-filter" onclick="setFilter('بيع')">اللي يبيعوا</button><button id="btnBuy" class="btn btn-filter" onclick="setFilter('شراء')">اللي يشروا</button></div></div><div id="list"></div>
+<div id="publishBox" class="card"><h3>➕ انشر عرضك</h3><select id="type"><option value="بيع">انا نبيع USDT</option><option value="شراء">انا نشري USDT</option></select><input id="amount" type="number" placeholder="القيمة USDT مثلا 100"><input id="rateInput" type="number" step="0.01" placeholder="سعر الصرف مثلا 7.90"><select id="payMethod"><option value="نقدا">نقدا</option><option value="خدمات مصرفية">خدمات مصرفية</option></select><p id="calc" style="text-align:center;color:green;font-weight:bold"></p><button class="btn btn-dark" onclick="addOffer()">انشر العرض</button></div>
+</div>
+<div id="pageComplaints" style="display:none">
+<div class="card"><h3>📩 ابعت شكوى</h3><textarea id="complaintText" placeholder="اكتب شكوتك هنا..."></textarea><button class="btn btn-dark" onclick="sendComplaint()">ابعت الشكوى</button><button class="btn" style="background:#fff;border:1px solid #ddd" onclick="logout()">خروج</button></div>
+</div>
+</div>
+</div>
+<div class="bottomNav" id="bottomNav" style="display:none">
+<button id="navComplaints" onclick="showPageNew('complaints')"><span class="icon">💬</span>الشكاوى</button>
+<button id="navOffers" onclick="showPageNew('offers')"><span class="icon">☰</span>العروض</button>
+<button id="navHome" class="active" onclick="showPageNew('home')"><span class="icon">⌂</span>الرئيسية</button>
+</div>
+<div id="profileBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,22,40,.7);z-index:99;align-items:center;justify-content:center"><div style="background:#FFFEFA;width:90%;max-width:400px;border:2px solid #C9A227;border-radius:16px;padding:20px;text-align:center"><h3 style="color:#0A1628;font-family:'Amiri'">👤 ملفي الشخصي</h3><div id="profileInfo" style="text-align:right;line-height:2.2;font-size:15px"></div><button class="btn btn-dark" onclick="closeProfile()">إغلاق</button></div></div>
+</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAo9gJnxv3-3gMPzfzypVp0LzcPndwIKAI",
-  authDomain: "usdtlyd.firebaseapp.com",
-  projectId: "usdtlyd",
-  storageBucket: "usdtlyd.firebasestorage.app",
-  messagingSenderId: "136076404149",
-  appId: "1:136076404149:web:b8a950ba07c03c01ff65fc"
-};
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-// ---- متغيرات عامة ----
-let offers=[], users={}, forgotReqs=[], complaints=[], notifications=[], admins=['0946825811'], mediator={name:'الوسيط المعتمد',city:'',phone:'',photo:''}, ratings=[];
-let currentUser=null, currentFilter='', pendingCode='', tempMedPhoto='', selectedRating=0;
-const ADMIN_PASS='Alserhany12', ADMIN_WA='218946825811';
-
-function isAdmin(ph){ return admins.includes(ph); }
+import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const _d = h => { let s=''; for(let i=0;i<h.length;i+=2) s+=String.fromCharCode(parseInt(h.substr(i,2),16)); return s; };
+const firebaseConfig = { apiKey: _d("41497a615379416f39674a6e7876332d33674d507a667a79705670304c7a63506e6477494b4149"), authDomain: _d("757364746c79642e66697265626173656170702e636f6d"), projectId: _d("757364746c7964"), storageBucket: _d("757364746c79642e666972656261736573746f726167652e617070"), messagingSenderId: _d("313336303736343034313439"), appId: _d("313a3133363037363430343134393a7765623a62386139353062613037633033633031666636356663") };
+const app = initializeApp(firebaseConfig); const db = getFirestore(app);
+const ADMIN_WA = _d("323138393436383235383131");
+let offers=[], users={}, ratings=[], mediator={name:'الوسيط المعتمد',city:'',phone:'',photo:''};
+let currentUser=null, currentFilter='', pendingCode='', selectedRating=0;
 function normalize(p){ p=String(p).replace(/\D/g,''); if(p.indexOf('00218')===0) p=p.slice(2); if(p.indexOf('218')===0) p='0'+p.slice(3); return p; }
-function isLibyanNumber(p){ p=normalize(p); if(p.length!==10) return false; let s=p.slice(0,3); return ['091','092','093','094'].includes(s); }
+function isLibyanNumber(p){ p=normalize(p); if(p.length!==10) return false; return ['091','092','093','094'].includes(p.slice(0,3)); }
 function genCode(){ return String(Math.floor(100000+Math.random()*900000)); }
-
-// ---- تحميل مباشر من Firebase ----
-onSnapshot(collection(db,"offers"), s=>{ offers=s.docs.map(d=>({id:d.id,...d.data()})); offers.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); render(); if(document.getElementById('page4').style.display==='block') renderAdmin(); });
-onSnapshot(collection(db,"users"), s=>{ users={}; s.docs.forEach(d=>users[d.id]=d.data()); renderAdmin(); });
-onSnapshot(collection(db,"ratings"), s=>{ ratings=s.docs.map(d=>({id:d.id,...d.data()})); renderRatings(); renderAdmin(); });
-onSnapshot(collection(db,"complaints"), s=>{ complaints=s.docs.map(d=>({id:d.id,...d.data()})); renderAdmin(); });
-onSnapshot(collection(db,"notifications"), s=>{ notifications=s.docs.map(d=>({id:d.id,...d.data()})); notifications.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); updateAdminBadge(); renderAdmin(); });
-onSnapshot(collection(db,"forgot"), s=>{ forgotReqs=s.docs.map(d=>({id:d.id,...d.data()})); renderAdmin(); });
+function timeAgo(o){
+  let t = o.createdAt?.seconds ? o.createdAt.seconds*1000 : (o.date ? new Date(o.date).getTime() : Date.now());
+  let diff = Date.now() - t;
+  let mins = Math.floor(diff/60000);
+  if(mins < 1) return 'نُشر الآن';
+  if(mins < 60) return 'نُشر قبل '+mins+' دقيقة';
+  let hours = Math.floor(mins/60);
+  if(hours < 24) return hours===1 ? 'نُشر قبل ساعة' : 'نُشر قبل '+hours+' ساعة';
+  let days = Math.floor(hours/24);
+  if(days===1) return 'نُشر أمس';
+  if(days===2) return 'نُشر قبل يومين';
+  if(days < 30) return 'نُشر قبل '+days+' أيام';
+  return 'نُشر يوم '+(o.date || new Date(t).toLocaleDateString('ar-LY'));
+}
+onSnapshot(collection(db,"offers"), s=>{ offers=s.docs.map(d=>({id:d.id,...d.data()})); offers.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); render(); });
+onSnapshot(collection(db,"users"), s=>{ users={}; s.docs.forEach(d=>users[d.id]=d.data()); });
+onSnapshot(collection(db,"ratings"), s=>{ ratings=s.docs.map(d=>({id:d.id,...d.data()})); renderRatings(); });
 onSnapshot(doc(db,"settings","mediator"), s=>{ if(s.exists()){ mediator=s.data(); renderMediator(); }});
-onSnapshot(doc(db,"settings","admins"), s=>{ if(s.exists()) admins=s.data().list||admins; });
-
-async function addNotif(type,text,phone){ try{ await addDoc(collection(db,"notifications"),{type,text,phone:phone||'',date:new Date().toLocaleString('ar-LY'),read:false,createdAt:serverTimestamp()}); }catch(e){} }
-window.updateAdminBadge=()=>{ let u=notifications.filter(x=>!x.read).length; let b=document.getElementById('adminBadge'); if(b) b.innerHTML=u>0?'<span class="badge">'+u+'</span>':''; };
-window.markAllRead=async()=>{ for(let n of notifications){ if(!n.read) await updateDoc(doc(db,"notifications",n.id),{read:true}); } };
-
-window.showMediator=()=>{ document.getElementById('mediatorTop').style.display='flex'; document.getElementById('ratingBox').style.display='block'; renderRatings(); };
-window.hideMediator=()=>{ document.getElementById('mediatorTop').style.display='none'; document.getElementById('ratingBox').style.display='none'; };
-window.renderMediator=()=>{
-  document.getElementById('medNameTop').innerText=mediator.name||'الوسيط المعتمد';
-  document.getElementById('medCityTop').innerHTML='📍 '+(mediator.city||'-')+'<br>📞 '+(mediator.phone||'-')+'<br>✅ وسيط موثق - حسابك في أمان';
-  if(mediator.photo) document.getElementById('medPhotoTop').src=mediator.photo;
-  let n=document.getElementById('medNameInput'); if(n) n.value=mediator.name;
-  let c=document.getElementById('medCityInput'); if(c) c.value=mediator.city;
-  let ph=document.getElementById('medPhoneInput'); if(ph) ph.value=mediator.phone;
-  let pr=document.getElementById('medPhotoPreview'); if(pr&&mediator.photo){ pr.src=mediator.photo; pr.style.display='block'; }
-};
+window.showProfile=()=>{ if(!currentUser) return; let u=users[currentUser]||{}; document.getElementById('profileInfo').innerHTML='<div><b>الاسم:</b> '+(u.name||'-')+'</div><div><b>رقم الواتساب:</b> '+currentUser+'</div><div><b>كلمة المرور:</b> '+(u.pass||'-')+'</div>'; document.getElementById('profileBox').style.display='flex'; };
+window.closeProfile=()=>{ document.getElementById('profileBox').style.display='none'; };
+window.showPageNew=(p)=>{ document.getElementById('pageHome').style.display=p==='home'?'block':'none'; document.getElementById('pageOffers').style.display=p==='offers'?'block':'none'; document.getElementById('pageComplaints').style.display=p==='complaints'?'block':'none'; document.getElementById('customerBar').style.display = p==='offers' ? 'none' : 'flex'; document.getElementById('navHome').className=p==='home'?'active':''; document.getElementById('navOffers').className=p==='offers'?'active':''; document.getElementById('navComplaints').className=p==='complaints'?'active':''; window.scrollTo({top:0,behavior:'smooth'}); if(p==='offers') render(); };
+window.renderMediator=()=>{ document.getElementById('medNameTop').innerText=mediator.name||'الوسيط المعتمد'; document.getElementById('medCityTop').innerHTML='📍 '+(mediator.city||'-')+'<br>📞 '+(mediator.phone||'-')+'<br>✦ وسيط موثق'; if(mediator.photo) document.getElementById('medPhotoTop').src=mediator.photo; };
 window.setRating=(n)=>{ selectedRating=n; let stars=document.getElementById('ratingStars').children; for(let i=0;i<stars.length;i++) stars[i].className=i<n?'on':''; };
-window.renderRatings=()=>{
-  let avgEl=document.getElementById('ratingAvg'), listEl=document.getElementById('ratingList'); if(!avgEl) return;
-  if(ratings.length===0){ avgEl.innerText='مافيش تقييمات توا - كن اول من يقيم'; listEl.innerHTML=''; return; }
-  let avg=(ratings.reduce((a,r)=>a+r.stars,0)/ratings.length).toFixed(1);
-  avgEl.innerText='⭐ '+avg+' من 5 - من '+ratings.length+' شخص';
-  listEl.innerHTML=ratings.map(r=>'<div class="ratingItem"><b>'+r.name+'</b> - '+'⭐'.repeat(r.stars)+'<br>'+(r.comment||'')+'<br><small>'+r.date+'</small></div>').join('');
-};
-window.submitRating=async()=>{
-  if(!currentUser) return alert('سجل دخول اول');
-  if(!selectedRating) return alert('اختار عدد النجوم اول');
-  if(ratings.some(r=>r.phone===currentUser)) return alert('انت قيمت قبل ⛔ - كل رقم يقيم مرة وحدة بس');
-  let u=users[currentUser]||{}; let comment=document.getElementById('ratingComment').value.trim();
-  await addDoc(collection(db,"ratings"),{phone:currentUser,name:u.name||currentUser,stars:selectedRating,comment,date:new Date().toLocaleString('ar-LY'),createdAt:serverTimestamp()});
-  addNotif('تقييم جديد',(u.name||currentUser)+' قيم الوسيط '+selectedRating+' نجوم - '+comment,currentUser);
-  document.getElementById('ratingComment').value=''; selectedRating=0; setRating(0); alert('شكرا على تقييمك ✅');
-};
-window.deleteRating=async(id)=>{ if(!confirm('تمسح التقييم هذا؟')) return; await deleteDoc(doc(db,"ratings",id)); };
-document.getElementById('medPhotoInput').addEventListener('change',e=>{ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=ev=>{ tempMedPhoto=ev.target.result; let img=document.getElementById('medPhotoPreview'); img.src=tempMedPhoto; img.style.display='block'; }; r.readAsDataURL(f); });
-window.saveMediator=async()=>{
-  let name=document.getElementById('medNameInput').value.trim(), city=document.getElementById('medCityInput').value.trim(), phone=normalize(document.getElementById('medPhoneInput').value);
-  if(!name) return alert('اكتب اسمك الثلاثي كوسيط'); if(!city) return alert('اكتب مدينتك'); if(phone&&!isLibyanNumber(phone)) return alert('الرقم ناقص');
-  mediator={name,city,phone,photo: tempMedPhoto||mediator.photo||''};
-  await setDoc(doc(db,"settings","mediator"),mediator); renderMediator(); alert('تم حفظ بطاقة الوسيط ✅');
-};
-window.showPage=(n)=>{
-  if(n==4&&!isAdmin(currentUser)) return alert('ماعندكش صلاحية');
-  ['page1','page2','page3','page4'].forEach((p,i)=>document.getElementById(p).style.display=(i+1===n?'block':'none'));
-  ['tab1','tab2','tab3'].forEach((t,i)=>document.getElementById(t).className=(i+1===n?'tab active':'tab'));
-  let ta=document.getElementById('tabAdmin'); if(ta.style.display!=='none') ta.className=n==4?'tab active':'tab';
-  if(n==2) render(); if(n==4) renderAdmin();
-};
-window.setFilter=(f)=>{ currentFilter=f; document.getElementById('btnAll').className=f===''?'btn btn-filter active':'btn btn-filter'; document.getElementById('btnSell').className=f==='بيع'?'btn btn-filter active':'btn btn-filter'; document.getElementById('btnBuy').className=f==='شراء'?'btn btn-filter active':'btn btn-filter'; render(); };
-window.openMain=()=>{
-  document.getElementById('gate').style.display='none'; document.getElementById('main').style.display='block'; showMediator();
-  let u=users[currentUser]; let name=u?u.name:currentUser;
-  document.getElementById('welcome').innerText='مرحبا '+name+' | '+currentUser+(isAdmin(currentUser)?' 👑':'');
-  let st=document.getElementById('statusBar');
-  if(isAdmin(currentUser)){ st.innerHTML='<div class="verified">👑 انت الأدمن</div>'; let ta=document.getElementById('tabAdmin'); ta.style.display='block'; ta.style.setProperty('display','block','important'); updateAdminBadge(); }
-  else if(u&&u.verified) st.innerHTML='<div class="verified">✅ حسابك مفعل</div>';
-  else st.innerHTML='<div class="pending">⏳ حسابك مش مفعل - ابعت كود التفعيل من واتسابك للأدمن</div>';
-  showPage(1);
-};
-window.register=async()=>{
-  let name=document.getElementById('fullName').value.trim(), wa=normalize(document.getElementById('whatsapp').value), pass=document.getElementById('pass').value;
-  if(name.split(' ').filter(x=>x).length<3) return document.getElementById('authErr').innerText='اكتب الاسم الثلاثي كامل';
-  if(!isLibyanNumber(wa)) return document.getElementById('authErr').innerText='الرقم ناقص';
-  if(pass.length<4) return document.getElementById('authErr').innerText='الباسورد لازم 4 ارقام او اكثر';
-  if(isAdmin(wa)) return document.getElementById('authErr').innerText='هذا الرقم خاص بالإدارة';
-  if(users[wa]) return document.getElementById('authErr').innerText='الرقم هذا مسجل قبل - خش بـ دخول';
-  pendingCode=genCode();
-  await setDoc(doc(db,"users",wa),{name,whatsapp:wa,pass,verified:false,code:pendingCode,createdAt:serverTimestamp()});
-  currentUser=wa; addNotif('تسجيل','شخص جديد سجل: '+name+' - واتساب: '+wa+' - كود: '+pendingCode,wa);
-  document.getElementById('myCode').innerText=pendingCode; document.getElementById('verifyBox').style.display='block';
-  document.getElementById('verifyMsg').innerText='كودك هو: '+pendingCode+' - ابعته من واتسابك للأدمن'; showMediator(); alert('تم انشاء حسابك! ✅\nكود التفعيل: '+pendingCode);
-};
+window.renderRatings=()=>{ let avgEl=document.getElementById('ratingAvg'), listEl=document.getElementById('ratingList'); if(!avgEl) return; if(ratings.length===0){ avgEl.innerText=''; listEl.innerHTML=''; return; } let avg=(ratings.reduce((a,r)=>a+r.stars,0)/ratings.length).toFixed(1); avgEl.innerText='⭐ '+avg+' من 5 - من '+ratings.length+' شخص'; listEl.innerHTML=ratings.map(r=>'<div class="ratingItem"><b>'+r.name+'</b><br>'+'⭐'.repeat(r.stars)+'<br>'+(r.comment||'')+'<br><small>'+r.date+'</small></div>').join(''); };
+window.submitRating=async()=>{ if(!currentUser) return alert('سجل دخول اول'); if(!selectedRating) return alert('اختار عدد النجوم اول'); if(ratings.some(r=>r.phone===currentUser)) return alert('انت قيمت قبل'); let u=users[currentUser]||{}; let comment=document.getElementById('ratingComment').value.trim(); await addDoc(collection(db,"ratings"),{phone:currentUser,name:u.name||currentUser,stars:selectedRating,comment,date:new Date().toLocaleString('ar-LY'),createdAt:serverTimestamp()}); document.getElementById('ratingComment').value=''; selectedRating=0; setRating(0); alert('شكرا على تقييمك ✅'); };
+window.openMain=()=>{ document.getElementById('gate').style.display='none'; document.getElementById('main').style.display='block'; document.getElementById('bottomNav').style.display='flex'; document.getElementById('profileIcon').style.display='flex'; showPageNew('home'); };
+window.register=async()=>{ let name=document.getElementById('fullName').value.trim(), wa=normalize(document.getElementById('whatsapp').value), pass=document.getElementById('pass').value; if(name.split(' ').filter(x=>x).length<3) return document.getElementById('authErr').innerText='اكتب الاسم الثلاثي كامل'; if(!isLibyanNumber(wa)) return document.getElementById('authErr').innerText='الرقم ناقص'; if(pass.length<4) return document.getElementById('authErr').innerText='الباسورد لازم 4 ارقام او اكثر'; if(users[wa]) return document.getElementById('authErr').innerText='الرقم هذا مسجل قبل'; pendingCode=genCode(); await setDoc(doc(db,"users",wa),{name,whatsapp:wa,pass,verified:false,code:pendingCode,createdAt:serverTimestamp()}); currentUser=wa; document.getElementById('myCode').innerText=pendingCode; document.getElementById('verifyBox').style.display='block'; document.getElementById('verifyMsg').innerText='كودك هو: '+pendingCode+' - ابعته من واتسابك للوسيط'; alert('تم انشاء حسابك! ✅\nكود التفعيل: '+pendingCode); };
 window.sendCodeToAdmin=()=>{ if(!currentUser) return; let u=users[currentUser]; let msg=encodeURIComponent('السلام عليكم، انا '+u.name+' - رقمي '+currentUser+' - كود التفعيل متاعي هو: '+u.code); window.open('https://wa.me/'+ADMIN_WA+'?text='+msg,'_blank'); };
-window.checkMyStatus=()=>{ let u=users[currentUser]; if(u&&u.verified){ document.getElementById('verifyMsg').innerText='✅ تم تفعيلك!'; openMain(); } else document.getElementById('verifyMsg').innerText='⏳ مازال الأدمن ما فعلكش'; };
-window.login=()=>{
-  let name=document.getElementById('fullName').value.trim(), wa=normalize(document.getElementById('whatsapp').value), pass=document.getElementById('pass').value;
-  if(name.split(' ').filter(x=>x).length<3) return document.getElementById('authErr').innerText='اكتب الاسم الثلاثي كامل';
-  if(!isLibyanNumber(wa)) return document.getElementById('authErr').innerText='الرقم ناقص';
-  if(isAdmin(wa)){ if(pass===ADMIN_PASS){ currentUser=wa; alert('مرحبا بيك يا أدمن 👑'); openMain(); return; } else return document.getElementById('authErr').innerText='الباسورد غلط'; }
-  if(!users[wa]) return document.getElementById('authErr').innerText='مش مسجل، دير انشاء حساب اول';
-  if(users[wa].pass!==pass) return document.getElementById('authErr').innerText='الباسورد غلط';
-  if(users[wa].name!==name) return document.getElementById('authErr').innerText='الاسم الثلاثي مش مطابق لاسم التسجيل';
-  currentUser=wa;
-  if(!users[wa].verified){ document.getElementById('myCode').innerText=users[wa].code; document.getElementById('verifyBox').style.display='block'; showMediator(); alert('حسابك مازال مش مفعل ⏳\nكودك: '+users[wa].code); return; }
-  alert('مرحبا بيك ✅'); openMain();
-};
-window.forgotPass=async()=>{ let wa=normalize(document.getElementById('whatsapp').value); if(!isLibyanNumber(wa)) return alert('الرقم ناقص'); let u=users[wa]; let name=u?u.name:'غير مسجل'; await addDoc(collection(db,"forgot"),{phone:wa,name,date:new Date().toLocaleString('ar-LY'),done:false,createdAt:serverTimestamp()}); addNotif('نسيت باسورد',name+' طلب نسيت كلمة المرور - رقم: '+wa,wa); alert('تم ارسال طلبك للأدمن ✅'); };
-window.logout=()=>{ currentUser=null; document.getElementById('fullName').value=''; document.getElementById('whatsapp').value=''; document.getElementById('pass').value=''; document.getElementById('authErr').innerText=''; document.getElementById('main').style.display='none'; document.getElementById('gate').style.display='block'; document.getElementById('verifyBox').style.display='none'; hideMediator(); let ta=document.getElementById('tabAdmin'); ta.style.display='none'; };
-window.sendComplaint=async()=>{ let t=document.getElementById('complaintText').value.trim(); if(!t) return alert('اكتب الشكوى اول'); let u=users[currentUser]||{}; await addDoc(collection(db,"complaints"),{phone:currentUser,name:u.name||currentUser,text:t,date:new Date().toLocaleString('ar-LY'),createdAt:serverTimestamp()}); addNotif('شكوى','شكوى جديدة من '+(u.name||currentUser)+': '+t,currentUser); document.getElementById('complaintText').value=''; alert('تم ارسال شكوتك للأدمن ✅'); };
-window.requestMediator=(id)=>{
-  let o=offers.find(x=>x.id===id); let me=users[currentUser]||{}; let myName=me.name||currentUser;
-  addNotif('طلب وسيط',myName+' ('+currentUser+') طلب الوسيط على عرض '+o.name+' - '+o.amount+' USDT بسعر '+o.rate,currentUser);
-  let msg=encodeURIComponent('السلام عليكم، انا '+myName+' - رقمي '+currentUser+' - نبي الوسيط على عرض: '+o.name+' - '+o.type+' '+o.amount+' USDT بسعر '+o.rate+' - عمولة الوسيط 2$ تقسم على الطرفين');
-  window.open('https://wa.me/'+ADMIN_WA+'?text='+msg,'_blank');
-};
-window.render=()=>{
-  let filtered=offers.filter(o=>!currentFilter||o.type===currentFilter);
-  document.getElementById('count').innerText='عدد العروض: '+filtered.length+' / الكل: '+offers.length;
-  let html=filtered.length===0?'<p style="text-align:center">مافيش عروض توا</p>':'';
-  html+=filtered.map(o=>{
-    let isOwner=(o.phone===currentUser);
-    let delBtn=isOwner?'<button class="btn btn-del" onclick="deleteOffer(\''+o.id+'\')">🗑️ مسح</button>':'';
-    return '<div class="card"><div class="offerName">'+o.name+'</div><div class="offerLine">'+o.type+' '+o.amount+' USDT</div><div class="offerLine">سعر الصرف: <span class="rate">'+o.rate+'</span></div><div class="offerLine">اجمالي القيمة: '+o.price+' دينار</div><div class="offerLine">'+(o.payMethod||'كاش')+'</div><button class="btn btn-mediator" onclick="requestMediator(\''+o.id+'\')">✅ اطلب الوسيط</button>'+delBtn+'</div>';
-  }).join('');
-  document.getElementById('list').innerHTML=html;
-};
-window.deleteOffer=async(id)=>{ let o=offers.find(x=>x.id===id); if(o.phone!==currentUser) return alert('هذا العرض مش ليك'); if(!confirm('تمسح العرض؟')) return; await deleteDoc(doc(db,"offers",id)); };
-window.addOffer=async()=>{
-  let u=users[currentUser]||{}; if(!isAdmin(currentUser)&&!u.verified) return alert('حسابك مش مفعل ⏳');
-  let type=document.getElementById('type').value, amount=parseFloat(document.getElementById('amount').value), rate=parseFloat(document.getElementById('rateInput').value), payMethod=document.getElementById('payMethod').value;
-  if(!amount||!rate) return alert('عبي القيمة وسعر الصرف');
-  await addDoc(collection(db,"offers"),{type,amount,rate,price:Math.round(amount*rate),payMethod,wa:u.whatsapp||currentUser,name:u.name||currentUser,phone:currentUser,createdAt:serverTimestamp()});
-  addNotif('عرض جديد',(u.name||currentUser)+' نشر عرض جديد: '+type+' '+amount+' USDT بسعر '+rate,currentUser);
-  document.getElementById('amount').value=''; document.getElementById('rateInput').value=''; document.getElementById('calc').innerText=''; alert('تم نشر عرضك! ✅'); showPage(2);
-};
+window.checkMyStatus=()=>{ let u=users[currentUser]; if(u&&u.verified){ document.getElementById('verifyMsg').innerText='✅ تم، تقدر تدخل توا'; openMain(); } else document.getElementById('verifyMsg').innerText='⏳ مازال الوسيط ما فعلكش'; };
+window.login=()=>{ let name=document.getElementById('fullName').value.trim(), wa=normalize(document.getElementById('whatsapp').value), pass=document.getElementById('pass').value; if(name.split(' ').filter(x=>x).length<3) return document.getElementById('authErr').innerText='اكتب الاسم الثلاثي كامل'; if(!isLibyanNumber(wa)) return document.getElementById('authErr').innerText='الرقم ناقص'; if(!users[wa]) return document.getElementById('authErr').innerText='مش مسجل'; if(users[wa].pass!==pass) return document.getElementById('authErr').innerText='الباسورد غلط'; if(users[wa].name!==name) return document.getElementById('authErr').innerText='الاسم مش مطابق'; currentUser=wa; if(!users[wa].verified){ document.getElementById('myCode').innerText=users[wa].code; document.getElementById('verifyBox').style.display='block'; alert('ارسل الكود للوسيط ⏳\nكودك: '+users[wa].code); return; } alert('مرحبا بيك ✅'); openMain(); };
+window.forgotPass=async()=>{ let wa=normalize(document.getElementById('whatsapp').value); if(!isLibyanNumber(wa)) return alert('الرقم ناقص'); let u=users[wa]; let name=u?u.name:'غير مسجل'; await addDoc(collection(db,"forgot"),{phone:wa,name,date:new Date().toLocaleString('ar-LY'),done:false,createdAt:serverTimestamp()}); alert('تم ارسال طلبك للوسيط ✅'); };
+window.logout=()=>{ currentUser=null; document.getElementById('main').style.display='none'; document.getElementById('bottomNav').style.display='none'; document.getElementById('profileIcon').style.display='none'; document.getElementById('gate').style.display='block'; document.getElementById('verifyBox').style.display='none'; };
+window.sendComplaint=async()=>{ let t=document.getElementById('complaintText').value.trim(); if(!t) return alert('اكتب الشكوى اول'); let u=users[currentUser]||{}; await addDoc(collection(db,"complaints"),{phone:currentUser,name:u.name||currentUser,text:t,date:new Date().toLocaleString('ar-LY'),createdAt:serverTimestamp()}); document.getElementById('complaintText').value=''; alert('تم ارسال شكوتك للوسيط ✅'); };
+window.requestMediator=(id)=>{ let o=offers.find(x=>x.id===id); let me=users[currentUser]||{}; let msg=encodeURIComponent('السلام عليكم، انا '+(me.name||currentUser)+' - رقمي '+currentUser+' - نبي الوسيط على عرض: '+o.name+' - '+o.type+' '+o.amount+' USDT بسعر '+o.rate+' - عمولة الوسيط 2$ تقسم على الطرفين'); window.open('https://wa.me/'+ADMIN_WA+'?text='+msg,'_blank'); };
+window.render=()=>{ let filtered=offers.filter(o=>!currentFilter||o.type===currentFilter); document.getElementById('count').innerText='عدد العروض: '+filtered.length+' / الكل: '+offers.length; let html=filtered.length===0?'<p style="text-align:center">مافيش عروض توا</p>':''; html+=filtered.map(o=>{ let isOwner=(o.phone===currentUser); let delBtn=isOwner?'<button onclick="deleteOffer(\''+o.id+'\')" style="background:none;border:none;color:#A52A2A;font-size:12px;cursor:pointer;margin-top:6px;width:100%">🗑️ مسح عرضي</button>':''; return '<div class="card"><div><b>'+o.name+'</b></div><div>'+o.type+' '+o.amount+' USDT</div><div>سعر الصرف: <span class="rate">'+o.rate+'</span></div><div>اجمالي القيمة: '+o.price+' دينار</div><div>'+(o.payMethod||'نقدا')+'</div><div class="offerDate">🕒 '+timeAgo(o)+'</div><button class="btn btn-dark" onclick="requestMediator(\''+o.id+'\')">✅ اطلب الوسيط</button>'+delBtn+'</div>'; }).join(''); document.getElementById('list').innerHTML=html; };
+window.deleteOffer=async(id)=>{ let o=offers.find(x=>x.id===id); if(!o || o.phone!==currentUser) return alert('هذا العرض مش ليك'); if(!confirm('تمسح العرض؟')) return; await deleteDoc(doc(db,"offers",id)); };
+window.addOffer=async()=>{ let u=users[currentUser]||{}; if(!u.verified) return alert('ارسل الكود للوسيط أولًا ⏳'); let type=document.getElementById('type').value, amount=parseFloat(document.getElementById('amount').value), rate=parseFloat(document.getElementById('rateInput').value), payMethod=document.getElementById('payMethod').value; if(!amount||!rate) return alert('عبي القيمة وسعر الصرف'); await addDoc(collection(db,"offers"),{type,amount,rate,price:Math.round(amount*rate),payMethod,name:u.name||currentUser,phone:currentUser,date:new Date().toLocaleString('ar-LY'),createdAt:serverTimestamp()}); document.getElementById('amount').value=''; document.getElementById('rateInput').value=''; document.getElementById('calc').innerText=''; alert('تم نشر عرضك! ✅'); showPageNew('offers'); };
 function calc(){ let a=parseFloat(document.getElementById('amount').value), r=parseFloat(document.getElementById('rateInput').value); if(a&&r) document.getElementById('calc').innerText='اجمالي القيمة = '+(a*r)+' دينار'; }
 document.getElementById('amount').oninput=calc; document.getElementById('rateInput').oninput=calc;
-window.addAdmin=async()=>{ let ph=normalize(document.getElementById('newAdminPhone').value); if(!isLibyanNumber(ph)) return alert('الرقم ناقص'); if(admins.includes(ph)) return alert('هذا الرقم أدمن قبل'); admins.push(ph); await setDoc(doc(db,"settings","admins"),{list:admins}); document.getElementById('newAdminPhone').value=''; renderAdmin(); alert('تم اضافة أدمن جديد ✅'); };
-window.toggleVerify=async(ph)=>{ let v=!users[ph].verified; await updateDoc(doc(db,"users",ph),{verified:v}); addNotif('تفعيل',(v?'تم تفعيل':'تم الغاء تفعيل')+' حساب '+users[ph].name+' - '+ph,ph); };
-window.renderAdmin=()=>{
-  if(!isAdmin(currentUser)) return;
-  document.getElementById('adminStats').innerText='عدد المسجلين: '+Object.keys(users).length+' | المفعلين: '+Object.keys(users).filter(k=>users[k].verified).length+' | عدد العروض: '+offers.length;
-  document.getElementById('adminList').innerText='الأدمن الحاليين: '+admins.join(' , '); updateAdminBadge();
-  document.getElementById('notifList').innerHTML=notifications.length===0?'<p>مافيش اشعارات</p>':notifications.map(n=>'<div class="notif '+(n.read?'':'new')+'"><b>'+n.type+'</b><br>'+n.text+'<br><small>'+n.date+'</small></div>').join('');
-  let keys=Object.keys(users);
-  document.getElementById('usersTable').innerHTML='<table><tr><th>الاسم</th><th>واتساب</th><th>الباسورد</th><th>كود</th><th>الحالة</th><th>فعل</th><th>مسح</th></tr>'+(keys.length===0?'<tr><td colspan="7">مافيش حد مسجل</td></tr>':keys.map(ph=>{ let u=users[ph]; return '<tr><td>'+u.name+'</td><td>'+ph+'</td><td>'+u.pass+'</td><td>'+u.code+'</td><td>'+(u.verified?'✅ مفعل':'⏳ ينتظر')+'</td><td><button onclick="toggleVerify(\''+ph+'\')" style="background:#25D366;color:#fff;border:none;padding:6px 10px;border-radius:6px">'+(u.verified?'الغي':'✅ فعل')+'</button></td><td><button onclick="deleteUser(\''+ph+'\')" style="background:#ff3b30;color:#fff;border:none;padding:6px 10px;border-radius:6px">مسح</button></td></tr>'; }).join(''))+'</table>';
-  document.getElementById('forgotList').innerHTML=forgotReqs.length===0?'<p>مافيش طلبات</p>':forgotReqs.map(f=>'<div class="card">'+f.name+' - '+f.phone+' - '+f.date+' - '+(f.done?'تم ✅':'جديد')+' <button class="btn btn-admin" onclick="doneForgot(\''+f.id+'\')">تم حله</button></div>').join('');
-  document.getElementById('complaintList').innerHTML=complaints.length===0?'<p>مافيش شكاوي</p>':complaints.map(c=>'<div class="card"><b>'+c.name+' - '+c.phone+'</b><br>'+c.text+'<br><small>'+c.date+'</small><br><button class="btn btn-del" onclick="deleteComplaint(\''+c.id+'\')">مسح الشكوى</button></div>').join('');
-  document.getElementById('adminOffers').innerHTML=offers.length===0?'<p>مافيش عروض</p>':offers.map(o=>'<div class="card">'+o.name+'<br>'+o.type+' '+o.amount+' USDT<br>سعر الصرف: '+o.rate+'<br>اجمالي: '+o.price+' دينار<br>'+(o.payMethod||'')+'<br><button class="btn btn-del" onclick="deleteOfferAdmin(\''+o.id+'\')">🗑️ امسح هذا العرض</button></div>').join('');
-  document.getElementById('adminRatings').innerHTML=ratings.length===0?'<p>مافيش تقييمات</p>':ratings.map(r=>'<div class="card"><b>'+r.name+' - '+r.phone+'</b> - '+r.stars+' نجوم<br>'+(r.comment||'')+'<br><small>'+r.date+'</small><br><button class="btn btn-del" onclick="deleteRating(\''+r.id+'\')">مسح التقييم</button></div>').join('');
-};
-window.deleteUser=async(ph)=>{ if(!confirm('تمسح حساب '+ph+' ؟')) return; await deleteDoc(doc(db,"users",ph)); };
-window.doneForgot=async(id)=>{ await updateDoc(doc(db,"forgot",id),{done:true}); };
-window.deleteComplaint=async(id)=>{ await deleteDoc(doc(db,"complaints",id)); };
-window.deleteOfferAdmin=async(id)=>{ await deleteDoc(doc(db,"offers",id)); };
-renderMediator(); updateAdminBadge(); render(); renderRatings();
-</script>
-</body>
-  </html>
+window.setFilter=(f)=>{ currentFilter=f; document.getElementById('btnSell').className=f==='بيع'?'btn btn-filter active':'btn btn-filter'; document.getElementById('btnBuy').className=f==='شراء'?'btn btn-filter active':'btn btn-filter'; render(); };
+renderMediator(); render(); renderRatings();
+</script></body></html>
