@@ -60,7 +60,7 @@ textarea{min-height:90px} .note{font-size:12px;color:#888;margin-top:6px}
 <body>
 <div class="top">
 <div class="logoBox"><img src="logo.png?v=3"><small>وسيط حوالة</small></div>
-<div style="display:flex;gap:8px;align-items:center"><a class="pill" href="https://wa.me/218946825811?text=السلام%20عليكم%20أريد%20خدمة%20عملاء" target="_blank">💬 خدمة العملاء</a><button class="pill gold" id="topProfileBtn" onclick="showProfile()" style="display:none">👤 ملفي</button></div>
+<div style="display:flex;gap:8px;align-items:center"><button class="pill gold" id="topProfileBtn" onclick="showProfile()" style="display:none">👤 ملفي</button></div>
 </div>
 <div class="wrap">
 <div id="gate"><div class="grid2">
@@ -71,7 +71,13 @@ textarea{min-height:90px} .note{font-size:12px;color:#888;margin-top:6px}
 <p id="authErr" style="color:#B42318;font-weight:800;text-align:center;margin-top:8px"></p>
 <button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="register()">إنشاء حساب جديد</button>
 <button class="btn btn-navy" style="width:100%;margin-top:8px" onclick="login()">دخول</button>
-<button class="btn" style="width:100%;margin-top:8px;background:#fff;border:1px solid #ddd" onclick="forgotPass()">نسيت كلمة المرور؟</button></div>
+<button class="btn" style="width:100%;margin-top:8px;background:#fff;border:1px solid #ddd" onclick="forgotPass()">نسيت كلمة المرور؟</button>
+<div style="text-align:center;margin-top:14px">
+<p style="font-size:12px;color:#888;margin-bottom:8px">تحتاج مساعدة؟</p>
+<a href="https://wa.me/218946825811?text=السلام%20عليكم%20أريد%20خدمة%20عملاء" target="_blank" style="width:52px;height:52px;background:#25D366;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 2px 10px rgba(37,211,102,.4)">💬</a>
+<p style="font-size:12px;color:#888;margin-top:6px">خدمة العملاء - واتساب</p>
+</div>
+</div>
 <div class="card" id="verifyBox" style="display:none"><h3>📲 تفعيل رقم الواتساب</h3><p style="font-size:13px;color:#666;line-height:1.9">ابعث الكود هذا من واتسابك للوسيط، وسيتم تفعيلك من لوحة التحكم.</p><div class="codeBox" id="myCode">------</div><button class="btn btn-navy" style="width:100%" onclick="sendCodeToAdmin()">📲 ابعت الكود من واتسابي للوسيط</button><button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="checkMyStatus()">🔄 تحقق هل فعلني الوسيط؟</button><p id="verifyMsg" style="text-align:center;font-weight:800;margin-top:8px"></p></div>
 <div class="card"><h3>كيف تشتري؟</h3><div style="line-height:2.1;font-size:14px"><div><b>1.</b> سجل وفعّل حسابك بالكود</div><div><b>2.</b> اختر عرض واطلب الوسيط</div><div><b>3.</b> حوّل للوسيط فقط، لا للشخص</div><div><b>4.</b> الوسيط يسلّم لكل طرف حقه</div><div><b>5.</b> العمولة 1 دولار دينار من المشتري + 1 USDT من البائع</div></div></div>
 </div></div>
@@ -140,7 +146,13 @@ textarea{min-height:90px} .note{font-size:12px;color:#888;margin-top:6px}
 <div id="list" class="grid2"></div></div>
 </div>
 <div id="pageComplaints" style="display:none">
-<div class="card"><h3>📩 ابعت شكوى للوسيط</h3><p style="font-size:13px;color:#666;line-height:1.9">شكواك تصل للوسيط فقط، لا يراها أي زبون آخر.</p><textarea id="complaintText" placeholder="اكتب شكواك هنا..."></textarea><button class="btn btn-navy" style="width:100%" onclick="sendComplaint()">إرسال الشكوى</button><button class="btn" style="width:100%;margin-top:8px;background:#fff;border:1px solid #ddd" onclick="logout()">خروج</button></div>
+<div class="card"><h3>📩 ابعت شكوى للوسيط</h3><p style="font-size:13px;color:#666;line-height:1.9">شكواك تصل للوسيط فقط، لا يراها أي زبون آخر.</p><textarea id="complaintText" placeholder="اكتب شكواك هنا..."></textarea><button class="btn btn-navy" style="width:100%" onclick="sendComplaint()">إرسال الشكوى</button>
+<div style="text-align:center;margin-top:16px;border-top:1px dashed #E8DDC3;padding-top:14px">
+<p style="font-size:12px;color:#888;margin-bottom:8px">أو تواصل معنا مباشرة</p>
+<a href="https://wa.me/218946825811?text=السلام%20عليكم%20عندي%20شكوى" target="_blank" style="width:52px;height:52px;background:#25D366;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 2px 10px rgba(37,211,102,.4)">💬</a>
+<p style="font-size:12px;color:#888;margin-top:6px">خدمة العملاء - واتساب</p>
+</div>
+<button class="btn" style="width:100%;margin-top:14px;background:#fff;border:1px solid #ddd" onclick="logout()">خروج</button></div>
 </div>
 <div id="adminPanel" class="card admin" style="display:none"><h3>🔐 لوحة تحكم الوسيط</h3><p class="note">تظهر فقط عندما تفتح موقعك.com?admin - الشكاوى للأدمن فقط</p>
 <div class="tabs"><button class="tab active" onclick="showAdminTab('users')">👥 طلبات التفعيل</button><button class="tab" onclick="showAdminTab('complaints')">💬 شكاوى عامة</button></div>
@@ -183,7 +195,7 @@ function isLibyanNumber(p){ p=normalize(p); if(p.length!==10) return false; retu
 function genCode(){ return String(Math.floor(100000+Math.random()*900000)); }
 function timeAgo(o){ let t=o.createdAt?.seconds?o.createdAt.seconds*1000:(o.date?new Date(o.date).getTime():Date.now()); let diff=Date.now()-t; let m=Math.floor(diff/60000); if(m<1) return 'نُشر الآن'; if(m<60) return 'نُشر قبل '+m+' دقيقة'; let h=Math.floor(m/60); if(h<24) return h===1?'نُشر قبل ساعة':'نُشر قبل '+h+' ساعة'; let d=Math.floor(h/24); if(d===1) return 'نُشر أمس'; if(d<30) return 'نُشر قبل '+d+' أيام'; return 'نُشر يوم '+(o.date||''); }
 function checkProtection(name, wa){
-  if(wa === MAIN_ADMIN_NUMBER) return 'ممنوع - هذا رقم الوسيط الرئيسي، ممنوع التسجيل أو الدخول به';
+  if(wa === MAIN_ADMIN_NUMBER) return 'هذا الرقم غير متاح للتسجيل';
   let n = name.trim().replace(/\s+/g,' ');
   let hasMusa = n.includes('موسى');
   let hasJamal = n.includes('جمال');
@@ -191,7 +203,7 @@ function checkProtection(name, wa){
   let isMyName = (hasMusa && hasIssa) || (hasMusa && hasJamal) || (hasJamal && hasIssa);
   if(isMyName){
     if(wa === MY_ACCOUNT_NUMBER) return null;
-    return 'ممنوع - هذا اسم الوسيط أو اسم مشابه له، فقط صاحب الرقم الذي ينتهي بـ 88 يستطيع استعمال هذا الاسم';
+    return 'هذا الاسم غير متاح، اختر اسم آخر';
   }
   return null;
 }
@@ -238,8 +250,8 @@ window.deleteComplaint=async(id)=>{ await deleteDoc(doc(db,"complaints",id)); };
 window.register=async()=>{ let name=document.getElementById('fullName').value.trim(), wa=normalize(document.getElementById('whatsapp').value), pass=document.getElementById('pass').value; if(name.split(' ').filter(x=>x).length<3) return document.getElementById('authErr').innerText='اكتب الاسم الثلاثي كامل'; let prot=checkProtection(name,wa); if(prot) return document.getElementById('authErr').innerText=prot; if(!isLibyanNumber(wa)) return document.getElementById('authErr').innerText='الرقم ناقص - يجب أن يبدأ بـ 091 / 092 / 093 / 094'; if(pass.length<4) return document.getElementById('authErr').innerText='كلمة المرور لازم 4 أرقام أو أكثر'; if(users[wa]) return document.getElementById('authErr').innerText='الرقم هذا مسجل قبل - لا يمكنك التسجيل مرة ثانية بنفس الرقم، إلا إذا حذف الوسيط حسابك'; pendingCode=genCode(); await setDoc(doc(db,"users",wa),{name,whatsapp:wa,pass,verified:false,code:pendingCode,date:new Date().toLocaleString('ar-LY'),createdAt:serverTimestamp()}); currentUser=wa; document.getElementById('myCode').innerText=pendingCode; document.getElementById('verifyBox').style.display='block'; document.getElementById('verifyMsg').innerText='كودك هو: '+pendingCode+' - ابعته من واتسابك للوسيط'; showMsg('تم إنشاء حسابك! ✅\nكود التفعيل: '+pendingCode); };
 window.sendCodeToAdmin=()=>{ if(!currentUser) return; let u=users[currentUser]; let msg=encodeURIComponent('السلام عليكم، انا '+u.name+' - رقمي '+currentUser+' - كود التفعيل متاعي هو: '+u.code); window.open('https://wa.me/'+ADMIN_WA+'?text='+msg,'_blank'); };
 window.checkMyStatus=()=>{ let u=users[currentUser]; if(u&&u.verified){ document.getElementById('verifyMsg').innerText='✅ تم، تقدر تدخل توا'; openMain(); } else document.getElementById('verifyMsg').innerText='⏳ مازال الوسيط ما فعلكش'; };
-window.login=()=>{ let name=document.getElementById('fullName').value.trim(), wa=normalize(document.getElementById('whatsapp').value), pass=document.getElementById('pass').value; if(name.split(' ').filter(x=>x).length<3) return document.getElementById('authErr').innerText='اكتب الاسم الثلاثي كامل'; let prot=checkProtection(name,wa); if(prot) return document.getElementById('authErr').innerText=prot; if(!isLibyanNumber(wa)) return document.getElementById('authErr').innerText='الرقم ناقص'; if(!users[wa]) return document.getElementById('authErr').innerText='مش مسجل'; if(users[wa].pass!==pass) return document.getElementById('authErr').innerText='كلمة المرور غلط - لا أحد يستطيع الدخول بهذا الرقم إلا بالباسورد الذي وضعه صاحبه'; if(users[wa].name!==name) return document.getElementById('authErr').innerText='الاسم مش مطابق'; currentUser=wa; if(!users[wa].verified){ document.getElementById('myCode').innerText=users[wa].code; document.getElementById('verifyBox').style.display='block'; showMsg('ارسل الكود للوسيط ⏳\nكودك: '+users[wa].code); return; } showMsg('مرحباً بيك ✅'); openMain(); };
-window.forgotPass=async()=>{ let wa=normalize(document.getElementById('whatsapp').value); if(wa===MAIN_ADMIN_NUMBER) return showMsg('ممنوع - هذا رقم الوسيط الرئيسي'); if(!isLibyanNumber(wa)) return showMsg('الرقم ناقص'); let u=users[wa]; await addDoc(collection(db,"forgot"),{phone:wa,name:u?u.name:'غير مسجل',date:new Date().toLocaleString('ar-LY'),done:false,createdAt:serverTimestamp()}); showMsg('تم إرسال طلبك للوسيط ✅'); };
+window.login=()=>{ let name=document.getElementById('fullName').value.trim(), wa=normalize(document.getElementById('whatsapp').value), pass=document.getElementById('pass').value; if(name.split(' ').filter(x=>x).length<3) return document.getElementById('authErr').innerText='اكتب الاسم الثلاثي كامل'; let prot=checkProtection(name,wa); if(prot) return document.getElementById('authErr').innerText=prot; if(!isLibyanNumber(wa)) return document.getElementById('authErr').innerText='الرقم ناقص'; if(!users[wa]) return document.getElementById('authErr').innerText='مش مسجل'; if(users[wa].pass!==pass) return document.getElementById('authErr').innerText='كلمة المرور غلط'; if(users[wa].name!==name) return document.getElementById('authErr').innerText='الاسم مش مطابق'; currentUser=wa; if(!users[wa].verified){ document.getElementById('myCode').innerText=users[wa].code; document.getElementById('verifyBox').style.display='block'; showMsg('ارسل الكود للوسيط ⏳\nكودك: '+users[wa].code); return; } showMsg('مرحباً بيك ✅'); openMain(); };
+window.forgotPass=async()=>{ let wa=normalize(document.getElementById('whatsapp').value); if(wa===MAIN_ADMIN_NUMBER) return showMsg('هذا الرقم غير متاح'); if(!isLibyanNumber(wa)) return showMsg('الرقم ناقص'); let u=users[wa]; await addDoc(collection(db,"forgot"),{phone:wa,name:u?u.name:'غير مسجل',date:new Date().toLocaleString('ar-LY'),done:false,createdAt:serverTimestamp()}); showMsg('تم إرسال طلبك للوسيط ✅'); };
 window.logout=()=>{ localStorage.removeItem('usdt_user'); currentUser=null; document.getElementById('main').style.display='none'; document.getElementById('bottomNav').style.display='none'; document.getElementById('topProfileBtn').style.display='none'; document.getElementById('gate').style.display='block'; document.getElementById('verifyBox').style.display='none'; };
 window.sendComplaint=async()=>{ let t=document.getElementById('complaintText').value.trim(); if(!t) return showMsg('اكتب الشكوى أولاً'); let u=users[currentUser]||{}; await addDoc(collection(db,"complaints"),{phone:currentUser,name:u.name||currentUser,text:t,date:new Date().toLocaleString('ar-LY'),createdAt:serverTimestamp()}); document.getElementById('complaintText').value=''; showMsg('تم إرسال شكواك للوسيط ✅'); };
 window.updatePublishLabel=()=>{
